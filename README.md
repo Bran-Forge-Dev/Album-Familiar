@@ -29,4 +29,4 @@ npm run lint
 
 El bucket `family-photos` es privado; las imágenes se muestran con URLs firmadas.
 En la base de datos se guarda la **ruta** del archivo (no la URL). Cada usuario sube
-solo dentro de su carpeta: `<uid>/avatars/...`, `<uid>/<album_id>/...`.
+solo dentro de su carpeta: `<uid>/avatars/...`, `<uid>/pets/...`, `<uid>/<album_id>/<uuid>.jpg` (+ `_thumb.jpg`).
