@@ -10,6 +10,7 @@ import ConfigMissing from './pages/ConfigMissing'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
 import Profile from './pages/Profile'
+import UploadMemory from './pages/UploadMemory'
 
 export default function App() {
   if (!isSupabaseConfigured) return <ConfigMissing />
@@ -25,7 +26,7 @@ export default function App() {
               <Route path="albumes/:id" element={<AlbumDetail />} />
               <Route path="mascotas" element={<ComingSoon title="Nuestros Peludos" subtitle="Los miembros de cuatro patas." />} />
               <Route path="familia" element={<ComingSoon title="Familia" subtitle="Las fotos de cada quien." />} />
-              <Route path="subir" element={<ComingSoon title="Subir recuerdo" subtitle="Comparte fotos con la familia." />} />
+              <Route path="subir" element={<UploadMemory />} />
               <Route path="perfil" element={<Profile />} />
               <Route path="*" element={<NotFound />} />
             </Route>
