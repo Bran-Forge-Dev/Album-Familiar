@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+
+  --color-crema-50: #fffdf8;
+  --color-crema-100: #fbf6ec;
+  --color-crema-200: #f3e9d6;
+  --color-crema-300: #e8d8bb;
+
+  --color-bosque-50: #eef4ef;
+  --color-bosque-100: #d7e6db;
+  --color-bosque-500: #3f6b4f;
+  --color-bosque-600: #335a42;
+  --color-bosque-700: #284835;
+
+  --color-terracota-50: #fbefe9;
+  --color-terracota-400: #d98a68;
+  --color-terracota-500: #c76f4b;
+  --color-terracota-600: #a9583a;
+
+  --color-dorado-100: #f8ecd0;
+  --color-dorado-400: #e0b860;
+  --color-dorado-500: #c99a3b;
+
+  --color-tinta-500: #8a7666;
+  --color-tinta-700: #5c4a3d;
+  --color-tinta-900: #3b2f26;
+
+  --shadow-suave: 0 2px 12px -2px rgb(92 74 61 / 0.12);
+  --shadow-elevada: 0 10px 30px -8px rgb(92 74 61 / 0.25);
+
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-crema-100 font-sans text-tinta-900 antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, var(--color-crema-200) 25%, var(--color-crema-100) 50%, var(--color-crema-200) 75%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
