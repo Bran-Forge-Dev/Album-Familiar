@@ -42,7 +42,14 @@ export async function createPhoto({ albumId, userId, imagePath, thumbPath, capti
     .select('id')
     .single()
   if (error) throw error
-  if (petIds.length) await setPhotoPets(data.id, petIds)
+  if (petIds.length) {
+    try {
+      await setPhotoPets(data.id, petIds)
+    } catch (tagError) {
+      await supabase.from('photos').delete().eq('id', data.id)
+      throw tagError
+    }
+  }
   return data
 }
 

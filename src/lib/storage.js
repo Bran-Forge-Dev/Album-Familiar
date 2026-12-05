@@ -1,4 +1,3 @@
-import imageCompression from 'browser-image-compression'
 import { supabase } from './supabase'
 
 export const BUCKET = 'family-photos'
@@ -58,7 +57,8 @@ export const IMAGE_PRESETS = {
   avatar: { maxSizeMB: 0.15, maxWidthOrHeight: 512 },
 }
 
-export function compressImage(file, preset = 'full', onProgress) {
+export async function compressImage(file, preset = 'full', onProgress) {
+  const { default: imageCompression } = await import('browser-image-compression')
   return imageCompression(file, {
     ...IMAGE_PRESETS[preset],
     useWebWorker: true,
@@ -91,4 +91,21 @@ export async function uploadAvatar(file, folder) {
   const compressed = await compressImage(file, 'avatar')
   const path = `${folder}/${crypto.randomUUID()}.jpg`
   return uploadFile(compressed, path)
+}
+
+export async function readPhotoDate(file) {
+  try {
+    const { default: exifr } = await import('exifr/dist/lite.esm.mjs')
+    const tags = await exifr.parse(file, {
+      ifd0: false,
+      exif: ['DateTimeOriginal', 'CreateDate'],
+      gps: false,
+      interop: false,
+      ifd1: false,
+    })
+    const date = tags?.DateTimeOriginal ?? tags?.CreateDate
+    return date instanceof Date && !Number.isNaN(date.getTime()) ? date : null
+  } catch {
+    return null
+  }
 }
