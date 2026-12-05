@@ -15,7 +15,8 @@ export default function Login() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
 
-  const redirectTo = location.state?.from?.pathname ?? '/'
+  const from = location.state?.from
+  const redirectTo = from ? `${from.pathname}${from.search ?? ''}${from.hash ?? ''}` : '/'
   if (session) return <Navigate to={redirectTo} replace />
 
   async function handleSubmit(event) {
