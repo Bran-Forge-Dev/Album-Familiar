@@ -7,6 +7,7 @@
 1. **Base de datos:** en el SQL Editor de Supabase corre, en orden:
    - `supabase/001_schema.sql` (tablas, trigger, RLS y bucket)
    - `supabase/002_ajustes.sql` (bucket privado, políticas de admin/edición, índices, realtime)
+   - `supabase/003_albumes.sql` (portada al borrar fotos y limpieza de archivos al borrar álbumes)
 2. **Auth:** en *Authentication → Sign In / Providers → Email* desactiva **Allow new users to sign up**.
    Crea cada cuenta en *Authentication → Users → Add user* (marca *Auto Confirm User*).
 3. **Admin:** `update public.profiles set rol = 'admin' where id = '<tu-uid>';`
