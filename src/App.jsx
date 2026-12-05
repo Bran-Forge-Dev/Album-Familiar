@@ -5,10 +5,12 @@ import { AuthProvider } from './context/AuthContext'
 import { isSupabaseConfigured } from './lib/supabase'
 import AlbumDetail from './pages/AlbumDetail'
 import Albums from './pages/Albums'
-import ComingSoon from './pages/ComingSoon'
 import ConfigMissing from './pages/ConfigMissing'
+import Family from './pages/Family'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
+import PetDetail from './pages/PetDetail'
+import Pets from './pages/Pets'
 import Profile from './pages/Profile'
 import UploadMemory from './pages/UploadMemory'
 
@@ -24,8 +26,9 @@ export default function App() {
             <Route element={<AppLayout />}>
               <Route index element={<Albums />} />
               <Route path="albumes/:id" element={<AlbumDetail />} />
-              <Route path="mascotas" element={<ComingSoon title="Nuestros Peludos" subtitle="Los miembros de cuatro patas." />} />
-              <Route path="familia" element={<ComingSoon title="Familia" subtitle="Las fotos de cada quien." />} />
+              <Route path="mascotas" element={<Pets />} />
+              <Route path="mascotas/:id" element={<PetDetail />} />
+              <Route path="familia" element={<Family />} />
               <Route path="subir" element={<UploadMemory />} />
               <Route path="perfil" element={<Profile />} />
               <Route path="*" element={<NotFound />} />
