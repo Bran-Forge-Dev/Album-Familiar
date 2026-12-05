@@ -215,7 +215,7 @@ export default function Lightbox({ photos, index, onIndexChange, onClose, onPhot
             <Avatar path={photo.autor?.avatar_url} name={photo.autor?.nombre} />
             <div className="min-w-0">
               <Link
-                to={photo.user_id ? `/familia/${photo.user_id}` : '/familia'}
+                to={photo.user_id ? `/familia?miembro=${photo.user_id}` : '/familia'}
                 onClick={onClose}
                 className="block truncate font-bold text-tinta-900 hover:underline"
               >
